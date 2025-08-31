@@ -1,0 +1,23 @@
+version: '3.1'
+services:
+  db:
+    container_name: mysql-fight-it
+    image: mysql:latest
+    environment:
+      MYSQL_DATABASE: node-service
+      MYSQL_USER: admin
+      MYSQL_PASSWORD: passteste1!
+      MYSQL_ROOT_PASSWORD: example
+    ports:
+    - "3306:3306"
+    volumes:
+    - mysql-fight-it:/var/lib/mysql
+    # - ./setup.sql:/docker-entrypoint-initdb.d/setup.sql
+    networks:
+      - fight-it-network
+volumes:
+  mysql-fight-it:
+
+networks:
+  fight-it-network:
+    driver: bridge
